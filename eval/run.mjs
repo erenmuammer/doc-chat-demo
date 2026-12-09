@@ -68,7 +68,7 @@ for (const q of selected) {
   const mark = ok ? c.green('PASS') : c.red('FAIL')
   const what = !answerable ? (r.refused ? 'refused, as it should' : c.red('answered a question the documents do not cover'))
     : r.refused ? c.red('refused, but the answer is in the documents')
-    : [answerOk ? 'answer right' : c.red(`answer missing ${missing.join('; ')}`), citeOk ? 'citation right' : c.red('citation wrong')].join(', ')
+    : [answerOk ? 'answer right' : c.red('answer incomplete or wrong'), citeOk ? 'citation right' : c.red('citation wrong')].join(', ')
   console.log(`  ${mark}  ${q.id.padEnd(4)} ${q.category.padEnd(14)} ${q.question.length > 58 ? q.question.slice(0, 57) + '…' : q.question.padEnd(58)}  ${what}`)
   if (only.length) {
     console.log(c.dim(`        ${r.answer.replace(/\n/g, '\n        ')}`))

@@ -50,6 +50,7 @@ async function record() {
   await page.setViewport({ width: W, height: H, deviceScaleFactor: 2 })
   // A visible pointer, drawn where the real mouse events go.
   await page.evaluateOnNewDocument(() => {
+    if (window.top !== window) return // one pointer, drawn by the top page only
     addEventListener('DOMContentLoaded', () => {
       const c = document.createElement('div')
       c.id = '__cursor'
@@ -63,7 +64,21 @@ async function record() {
   let mouse = { x: W / 2, y: H / 2 }
   const rec = async (name) => { recorder = await page.screencast({ path: path.join(clipsDir, `${name}.webm`), fps: 30 }); await sleep(200) }
   const cut = async () => { await sleep(150); await recorder.stop(); recorder = null }
-  const moveTo = async (x, y) => { await page.mouse.move(x, y, { steps: 22 }); mouse = { x, y }; await sleep(120) }
+  // The pointer is moved by script as well as by the mouse events, because
+  // events over the widget's iframe don't reach the top page.
+  const moveTo = async (x, y) => {
+    const from = mouse
+    for (let i = 1; i <= 22; i++) {
+      const t = i / 22
+      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+      const px = from.x + (x - from.x) * e
+      const py = from.y + (y - from.y) * e
+      await page.mouse.move(px, py)
+      await page.evaluate((a, b) => { const c = document.getElementById('__cursor'); if (c) { c.style.left = a - 2 + 'px'; c.style.top = b - 2 + 'px' } }, px, py)
+    }
+    mouse = { x, y }
+    await sleep(120)
+  }
   const moveToEl = async (sel, frame = page) => {
     const box = await (await frame.$(sel)).boundingBox()
     await moveTo(box.x + box.width / 2 + rand(-6, 6), box.y + box.height / 2 + rand(-2, 2))
@@ -213,7 +228,9 @@ async function build() {
     }
     // shot 08 is two clips (before and after the model answered)
     const parts = [path.join(clipsDir, `${name}.webm`), ...(existsSync(path.join(clipsDir, `${name}b.webm`)) ? [path.join(clipsDir, `${name}b.webm`)] : [])]
-    let src = parts[0]
+    // Chrome's webm files carry no duration, so each clip is re-encoded first.
+    let src = path.join(seg, `${name}-src.mp4`)
+    ff(['-i', parts[0], '-vf', 'fps=30', '-c:v', 'libx264', '-crf', '14', src])
     if (parts.length > 1) {
       src = path.join(seg, `${name}-joined.mp4`)
       ff([...parts.flatMap((p) => ['-i', p]), '-filter_complex', parts.map((_, i) => `[${i}:v]fps=30,scale=${W * 2}:${H * 2},setsar=1[v${i}]`).join(';') + ';' + parts.map((_, i) => `[v${i}]`).join('') + `concat=n=${parts.length}:v=1:a=0[v]`, '-map', '[v]', '-c:v', 'libx264', '-crf', '14', src])
@@ -237,7 +254,15 @@ async function build() {
   writeFileSync(list, files.map((f) => `file '${f}'`).join('\n'))
   const final = path.join(root, 'marketing', 'doc-chat-demo.mp4')
   ff(['-f', 'concat', '-safe', '0', '-i', list, '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    '-map_metadata', '-1', '-map_chapters', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-metadata', 'encoder=', '-an', final])
+    '-map_metadata', '-1', '-map_chapters', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-metadata', 'encoder=', '-metadata:s:v', 'encoder=', '-metadata:s:v', 'handler_name=', '-bsf:v', 'filter_units=remove_types=6', '-an', final])
+  // ffmpeg's mp4 muxer still writes its own name into the video track's
+  // encoder tag; blank it out (same length, so nothing else in the file moves).
+  const buf = readFileSync(final)
+  for (const tag of ['Lavc libx264', 'Lavf']) {
+    let i
+    while ((i = buf.indexOf(tag)) !== -1) buf.fill(0x20, i, i + tag.length)
+  }
+  writeFileSync(final, buf)
   console.log(`saved marketing/doc-chat-demo.mp4 (${duration(final).toFixed(1)} s)`)
 }
 

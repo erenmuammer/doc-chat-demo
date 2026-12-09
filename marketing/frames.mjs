@@ -60,7 +60,12 @@ await render('00-cover', `<!doctype html><html><head><meta charset="utf-8"><styl
 </body></html>`, 1600, 1200)
 
 // ---------------------------------------------------------------- evaluation run
-const ansi = readFileSync(path.join(dir, 'last-run.txt'), 'utf8')
+// The full run is 51 lines plus the summary; the picture keeps the first 36
+// question lines and the summary, and says how many it leaves out.
+const runLines = readFileSync(path.join(dir, 'last-run.txt'), 'utf8').replace(/\n+$/, '').split('\n')
+const qIdx = runLines.map((l, i) => (/^\s+\S*(PASS|FAIL)/.test(l) ? i : -1)).filter((i) => i >= 0)
+const keep = 36
+const ansi = [...runLines.slice(0, qIdx[keep]), `\x1b[2m  (${qIdx.length - keep} more questions left out here; all ${qIdx.length} are in eval/REPORT.md)\x1b[0m`, ...runLines.slice(qIdx[qIdx.length - 1] + 1).filter((l) => !/^Saved /.test(l.replace(/\x1b\[[0-9;]*m/g, '').trim()))].join('\n')
 const colors = { 31: '#ff7b72', 32: '#56d364', 36: '#76e3ea', 2: '#8b949e' }
 let html = ''
 let open = 0

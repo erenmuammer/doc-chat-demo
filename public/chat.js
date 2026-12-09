@@ -5,7 +5,7 @@ export function startChat({ thread, form, input, viewer, status, onOpenViewer, b
   let busy = false
 
   fetch(base + '/api/info').then((r) => r.json()).then((i) => {
-    if (status) status.textContent = `${i.documents} documents. Answers by ${i.model}${i.embeddings ? `, search by keyword and ${i.embeddings}` : ', keyword search'}.`
+    if (status) status.textContent = `${i.documents} current documents. Answers by ${i.model}${i.embeddings ? `, search by keyword and ${i.embeddings}` : ', keyword search'}.`
   }).catch(() => {})
 
   async function ask(question) {
@@ -39,6 +39,10 @@ export function startChat({ thread, form, input, viewer, status, onOpenViewer, b
     if (r.refused) {
       el.className = 'msg a refused'
       el.innerHTML = `<div class="text"><span class="label">Not in the documents</span>${esc(r.answer)}</div><div class="meta">${(r.ms / 1000).toFixed(1)} s</div>`
+      // Show what it looked at, so it's clear the refusal isn't a search failure.
+      if (!onOpenViewer && r.retrieved?.length) {
+        viewer.innerHTML = `<div class="checked"><h2>Passages it checked</h2><p>The closest passages in the documents. None of them answers the question, so it says so instead of guessing.</p><ol>${r.retrieved.slice(0, 6).map((x) => `<li>${esc(x.docTitle)} <span class="where">&middot; ${esc(x.location)}</span></li>`).join('')}</ol></div>`
+      }
       return
     }
     const text = esc(r.answer).replace(/\[(\d+(?:, \d+)*)\]/g, (m, list) => list.split(', ').map((n) => `<button class="cite" data-n="${n}" title="Open source ${n}">[${n}]</button>`).join(''))

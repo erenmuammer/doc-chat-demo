@@ -53,13 +53,14 @@
 
   async function load() {
     const { documents } = await (await fetch('/api/documents')).json()
+    documents.sort((a, b) => b.addedAt.localeCompare(a.addedAt))
     const byId = Object.fromEntries(documents.map((d) => [d.id, d]))
     document.getElementById('rows').innerHTML = documents.map((d) => `
       <tr class="${d.id === highlight ? 'new' : ''}">
         <td>${esc(d.title)}<div class="file">${esc(d.filename)}</div></td>
         <td>${d.kind.toUpperCase()}</td>
         <td class="st-${d.status}">${d.status === 'current' ? 'Current' : `Superseded${d.supersededBy && byId[d.supersededBy] ? ` by ${esc(byId[d.supersededBy].filename)}` : ''}`}</td>
-        <td class="num">${d.pageCount ? `${d.pageCount} pages` : `${d.units} sections`}</td>
+        <td class="num">${d.pageCount ? `${d.pageCount} page${d.pageCount === 1 ? '' : 's'}` : `${d.units} sections`}</td>
         <td class="num">${d.chunks}</td>
         <td class="num">${d.words.toLocaleString('en-GB')}</td>
         <td>${new Date(d.addedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
@@ -93,7 +94,7 @@
     if (!res.ok) { result.className = 'result err'; result.textContent = r.error; go.disabled = false; return }
     const d = r.document
     result.className = 'result ok'
-    result.textContent = `Indexed "${d.title}": ${d.pageCount ? d.pageCount + ' pages' : d.units + ' sections'}, ${d.words.toLocaleString('en-GB')} words, ${d.chunks} chunks, in ${(r.totalMs / 1000).toFixed(1)} s. It can be asked about now.`
+    result.textContent = `Indexed "${d.title}": ${d.pageCount ? d.pageCount + (d.pageCount === 1 ? ' page' : ' pages') : d.units + ' sections'}, ${d.words.toLocaleString('en-GB')} words, ${d.chunks} chunks, in ${r.totalMs < 1000 ? r.totalMs + ' ms' : (r.totalMs / 1000).toFixed(1) + ' s'}. It can be asked about now.`
     highlight = d.id
     file = null
     drop.innerHTML = '<strong>Drop a file here</strong> or click to choose (PDF, DOCX, MD, up to 15 MB)'

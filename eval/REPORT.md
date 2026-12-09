@@ -18,7 +18,7 @@ so these numbers are likely better than what the same setup scores on new questi
 | Refused correctly (question not covered by the documents) | 9 of 11 |
 | Refused although the answer was in the documents | 0 |
 | All checks passed | 43 of 51 |
-| Median time per answer, on this Mac | 5.3 s |
+| Median time per answer, on this Mac | 3.6 s |
 
 ## By kind of question
 
