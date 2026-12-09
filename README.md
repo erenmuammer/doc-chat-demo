@@ -1,7 +1,6 @@
 # Document assistant demo
 
-I built this to show how I set up an assistant that answers questions from a
-business's own documents. Every answer shows where it came from, down to the
+An assistant that answers questions from a business's own documents. Every answer shows where it came from, down to the
 page or section, and you can click through to the passage. When the documents
 don't contain the answer, it says so instead of guessing.
 
@@ -9,7 +8,7 @@ don't contain the answer, it says so instead of guessing.
 
 [Watch the 60 second screen recording](marketing/doc-chat-demo.mp4) (no sound, captions under the picture).
 
-**This is a demo, not client work.** Fennick Coffee Co. is a made-up business. I
+Fennick Coffee Co. is a made-up business. I
 wrote its seven documents myself for this demo: an employee handbook (Word), two
 versions of the returns policy, a price list, a machine manual and a grinder
 guide (PDF), and a delivery FAQ (Markdown). There are some tricky spots in them
@@ -81,8 +80,7 @@ Vercel, with a hosted model, because a serverless function can't run Ollama.
 It needs `LLM_PROVIDER=gemini`, `EMBED_PROVIDER=gemini`, `GEMINI_API_KEY`,
 `READ_ONLY=1` and limits such as `ASK_LIMIT_PER_IP_PER_HOUR=20` and
 `ASK_LIMIT_PER_DAY=300` set as Vercel environment variables, so the key stays on
-the server. I haven't deployed it yet (no API key for this demo), so treat this
-part as untested.
+the server. I haven't deployed it, so treat this part as untested.
 
 ### Putting the widget on a website
 
@@ -114,7 +112,7 @@ Set `ADMIN_TOKEN` in `.env`. The admin page then has to be opened as
    current or superseded. It replies in JSON: first the sentences it relies on,
    copied word for word, then a short answer with source numbers, or "not
    found" (`src/answer.mjs`).
-5. **Checks in code, not only in the prompt.**
+5. **Checks in code.**
    - If nothing in the library is related to the question, it refuses without
      calling the model.
    - Every quote is looked up in the passages. A quote that isn't there is
@@ -138,8 +136,7 @@ can be tested exactly. `npm run eval` needs Ollama running.
 ## Last evaluation
 
 Run on 9 December 2026 with qwen2.5 7B and nomic-embed-text through Ollama, on
-a MacBook Pro (M3 Pro, 18 GB), with another project using the same model at
-the same time:
+a MacBook Pro (M3 Pro, 18 GB):
 
 | Check | Result |
 |---|---|
@@ -164,7 +161,7 @@ project the client's own questions are the test.
 
 The full list, including the questions that didn't pass, is in `eval/REPORT.md`.
 
-## Where things are
+## Folder guide
 
 - `src/`: the server, parsing, chunking, search, answering, model providers.
 - `public/`: the chat page, the admin page, the widget and the demo web page.
@@ -176,7 +173,7 @@ The full list, including the questions that didn't pass, is in `eval/REPORT.md`.
 - `tests/`: the automated tests.
 - `marketing/`: the demo video, gallery images, cover and the scripts that made them.
 
-## What I didn't test
+## Limits
 
 - Scanned PDFs. The demo reads PDFs that contain text; a scanned page needs OCR
   first, and the admin page says so when a file has no text.
