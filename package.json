@@ -1,0 +1,26 @@
+{
+  "name": "doc-chat-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Answers questions from a business's own documents and shows where each answer came from.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1",
+    "puppeteer-core": "^26.1.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "setup": "node scripts/setup.mjs",
+    "test": "EMBED_PROVIDER=none node --test tests/",
+    "eval": "node eval/run.mjs",
+    "reset": "node scripts/reset.mjs",
+    "build:docs": "node scripts/build-docs.mjs"
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a question</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  body { display: flex; flex-direction: column; height: 100vh; font-size: 14px; }
+  .wtop { background: var(--blue); color: #fff; padding: 12px 16px; font-weight: 700; }
+  .wtop span { display: block; font-weight: 400; font-size: 12px; opacity: .85; }
+  .thread { padding: 16px; }
+  .intro h1 { font-size: 17px; }
+  .intro p { font-size: 13px; }
+  .msg.q { font-size: 14px; }
+  .ask { padding: 10px 12px 12px; }
+  .ask input { padding: 9px 10px; }
+  .chat { flex: 1; border: 0; }
+  #viewer { position: absolute; inset: 0; background: var(--panel); display: none; overflow-y: auto; }
+  #viewer.open { display: block; }
+  .back { all: unset; cursor: pointer; display: block; padding: 10px 16px; background: var(--blue); color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 3; }
+  .vhead { position: static; padding: 12px 16px; }
+  .vbody { padding: 12px 16px 30px; }
+</style>
+</head>
+<body>
+<div class="wtop">Fennick Coffee Co.<span>Answers from our own documents (demo, made-up business)</span></div>
+<section class="chat">
+  <div class="thread" id="thread">
+    <div class="intro">
+      <h1>How can we help?</h1>
+      <p>Ask about delivery, returns, prices or our machines. Every answer links to the page it came from.</p>
+      <ul class="suggest">
+        <li><button>Do you deliver machines to Ireland?</button></li>
+        <li><button>How do I descale the E1?</button></li>
+        <li><button>What is the restocking fee for a used machine?</button></li>
+      </ul>
+    </div>
+  </div>
+  <form class="ask" id="ask"><input id="q" autocomplete="off" placeholder="Type your question" aria-label="Question"><button>Ask</button></form>
+</section>
+<div id="viewer"><button class="back" id="back">&larr; Back to the answer</button><div id="vin"></div></div>
+<script type="module">
+  import { startChat } from '/static/chat.js'
+  const viewer = document.getElementById('viewer')
+  document.getElementById('back').onclick = () => viewer.classList.remove('open')
+  startChat({ thread: document.getElementById('thread'), form: document.getElementById('ask'), input: document.getElementById('q'), viewer: document.getElementById('vin'), onOpenViewer: () => { viewer.classList.add('open'); viewer.scrollTop = 0 } })
+</script>
+</body>
+</html>

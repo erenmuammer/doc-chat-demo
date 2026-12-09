@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env
+.vercel/
+
+# Created at run time: the working library, uploads and the embedding cache.
+data/library/
+data/cache/
+
+# Recording scratch
+marketing/video/out/
+marketing/video/node_modules/

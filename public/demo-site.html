@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fennick Coffee Co. (demo shop page)</title>
+<style>
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #222; background: #fff; }
+  .bar { background: #1c1c1c; color: #eee; font: 13px/1 Helvetica, Arial, sans-serif; padding: 9px 32px; }
+  header { display: flex; align-items: baseline; gap: 32px; padding: 22px 32px; border-bottom: 1px solid #ddd; }
+  header .logo { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+  header nav { font: 15px Helvetica, Arial, sans-serif; display: flex; gap: 22px; }
+  header nav a { color: #222; text-decoration: none; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 48px 32px; max-width: 1180px; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; }
+  .hero p { font-size: 18px; line-height: 1.55; color: #444; }
+  .price { font: 700 22px Helvetica, Arial, sans-serif; margin: 22px 0 8px; }
+  .buy { font: 700 15px Helvetica, Arial, sans-serif; background: #1c1c1c; color: #fff; border: 0; padding: 14px 28px; }
+  .machine { background: #ececec; display: grid; place-items: center; min-height: 340px; font: 14px Helvetica, Arial, sans-serif; color: #777; text-align: center; padding: 20px; }
+  .note { margin: 0 32px 60px; max-width: 760px; font: 14px/1.5 Helvetica, Arial, sans-serif; color: #444; border-top: 1px solid #ddd; padding-top: 18px; }
+  .note code { display: block; background: #16181d; color: #e6e6e6; padding: 12px 14px; margin-top: 8px; font: 13px ui-monospace, Menlo, monospace; overflow-x: auto; }
+  @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } header nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar">Free UK delivery on orders over £150 &middot; Demo shop page, made-up business</div>
+<header>
+  <div class="logo">Fennick</div>
+  <nav><a href="#">Machines</a><a href="#">Grinders</a><a href="#">Coffee</a><a href="#">Service</a><a href="#">Help</a></nav>
+</header>
+<section class="hero">
+  <div>
+    <h1>Fennick E1 espresso machine</h1>
+    <p>Single boiler, 58 mm portafilter, adjustable brewing temperature from 88 to 96 °C. Comes with single and double baskets, a tamper and a 600 ml milk jug.</p>
+    <div class="price">£449.00</div>
+    <button class="buy" type="button">Add to basket</button>
+  </div>
+  <div class="machine">
+    Product photo
+  </div>
+</section>
+<div class="note">
+  This is a plain HTML page standing in for a shop website. The only thing added to it for the assistant is this one line before the closing body tag:
+  <code>&lt;script src="/widget.js" data-title="Questions? Ask us" defer&gt;&lt;/script&gt;</code>
+</div>
+<script src="/widget.js" data-title="Questions? Ask us" defer></script>
+</body>
+</html>

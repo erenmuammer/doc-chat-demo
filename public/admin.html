@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents · Fennick Coffee Co. (demo)</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Fennick Coffee Co.<span>Ask the documents</span></div>
+  <nav><a href="/">Chat</a><a href="/admin" class="on">Documents</a><a href="/demo-site">Website widget</a></nav>
+</header>
+<div class="demo-note">Demo business. Fennick Coffee Co. and all of its documents are made up.</div>
+<main class="page">
+  <h1>Documents</h1>
+  <p class="sub">The assistant answers only from the current documents below. Add a PDF, Word or Markdown file and it can be asked about straight away. When a new version replaces an old one, the old one is kept and marked, so the assistant answers from the new one.</p>
+
+  <form class="upload" id="up">
+    <div>
+      <label>File</label>
+      <div class="drop" id="drop"><strong>Drop a file here</strong> or click to choose (PDF, DOCX, MD, up to 15 MB)</div>
+      <input type="file" id="file" accept=".pdf,.docx,.md,.markdown,.txt" hidden>
+    </div>
+    <div class="opts">
+      <div>
+        <label for="replaces">This file replaces</label>
+        <select id="replaces"><option value="">Nothing, it's a new document</option></select>
+      </div>
+      <button class="go" id="go" disabled>Add and index</button>
+    </div>
+    <div class="result" id="result"></div>
+  </form>
+
+  <div class="adminbar"><h2>In the library</h2><span class="sub" id="totals"></span></div>
+  <table class="docs">
+    <thead><tr><th>Document</th><th>Type</th><th>Status</th><th class="num">Pages or sections</th><th class="num">Chunks</th><th class="num">Words</th><th>Added</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script type="module">
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  const token = new URLSearchParams(location.search).get('token') || ''
+  const headers = token ? { 'x-admin-token': token } : {}
+  let file = null
+  let highlight = null
+
+  async function load() {
+    const { documents } = await (await fetch('/api/documents')).json()
+    const byId = Object.fromEntries(documents.map((d) => [d.id, d]))
+    document.getElementById('rows').innerHTML = documents.map((d) => `
+      <tr class="${d.id === highlight ? 'new' : ''}">
+        <td>${esc(d.title)}<div class="file">${esc(d.filename)}</div></td>
+        <td>${d.kind.toUpperCase()}</td>
+        <td class="st-${d.status}">${d.status === 'current' ? 'Current' : `Superseded${d.supersededBy && byId[d.supersededBy] ? ` by ${esc(byId[d.supersededBy].filename)}` : ''}`}</td>
+        <td class="num">${d.pageCount ? `${d.pageCount} pages` : `${d.units} sections`}</td>
+        <td class="num">${d.chunks}</td>
+        <td class="num">${d.words.toLocaleString('en-GB')}</td>
+        <td>${new Date(d.addedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+        <td><button data-del="${esc(d.id)}">Remove</button></td>
+      </tr>`).join('')
+    const current = documents.filter((d) => d.status === 'current')
+    document.getElementById('totals').textContent = `${current.length} current, ${documents.length - current.length} superseded, ${documents.reduce((n, d) => n + d.chunks, 0)} chunks`
+    const sel = document.getElementById('replaces')
+    sel.innerHTML = '<option value="">Nothing, it\'s a new document</option>' + current.map((d) => `<option value="${esc(d.id)}">${esc(d.title)} (${esc(d.filename)})</option>`).join('')
+  }
+
+  const drop = document.getElementById('drop')
+  const picker = document.getElementById('file')
+  const choose = (f) => { file = f; drop.innerHTML = `<strong>${esc(f.name)}</strong> (${(f.size / 1024).toFixed(0)} KB)`; document.getElementById('go').disabled = false }
+  drop.onclick = () => picker.click()
+  picker.onchange = () => picker.files[0] && choose(picker.files[0])
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over') }
+  drop.ondragleave = () => drop.classList.remove('over')
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); e.dataTransfer.files[0] && choose(e.dataTransfer.files[0]) }
+
+  document.getElementById('up').onsubmit = async (e) => {
+    e.preventDefault()
+    if (!file) return
+    const go = document.getElementById('go')
+    const result = document.getElementById('result')
+    go.disabled = true
+    result.className = 'result'
+    result.textContent = `Reading and indexing ${file.name}...`
+    const res = await fetch('/api/admin/documents', { method: 'POST', headers: { ...headers, 'x-filename': encodeURIComponent(file.name), 'x-replaces': document.getElementById('replaces').value }, body: file })
+    const r = await res.json()
+    if (!res.ok) { result.className = 'result err'; result.textContent = r.error; go.disabled = false; return }
+    const d = r.document
+    result.className = 'result ok'
+    result.textContent = `Indexed "${d.title}": ${d.pageCount ? d.pageCount + ' pages' : d.units + ' sections'}, ${d.words.toLocaleString('en-GB')} words, ${d.chunks} chunks, in ${(r.totalMs / 1000).toFixed(1)} s. It can be asked about now.`
+    highlight = d.id
+    file = null
+    drop.innerHTML = '<strong>Drop a file here</strong> or click to choose (PDF, DOCX, MD, up to 15 MB)'
+    load()
+  }
+
+  document.getElementById('rows').onclick = async (e) => {
+    const id = e.target.dataset?.del
+    if (!id) return
+    const res = await fetch('/api/admin/documents/' + encodeURIComponent(id), { method: 'DELETE', headers })
+    if (!res.ok) { document.getElementById('result').textContent = (await res.json()).error; return }
+    load()
+  }
+  load()
+  fetch('/api/info').then((r) => r.json()).then((i) => {
+    if (!i.readOnly) return
+    const r = document.getElementById('result')
+    r.className = 'result err'
+    r.textContent = 'This public demo is read-only, so every visitor sees the same documents. Adding and replacing documents works when you run the demo yourself.'
+    document.getElementById('drop').style.opacity = 0.5
+    document.querySelectorAll('[data-del]').forEach((b) => b.remove())
+  })
+</script>
+</body>
+</html>

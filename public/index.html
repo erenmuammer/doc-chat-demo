@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the documents · Fennick Coffee Co. (demo)</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Fennick Coffee Co.<span>Ask the documents</span></div>
+  <nav><a href="/" class="on">Chat</a><a href="/admin">Documents</a><a href="/demo-site">Website widget</a></nav>
+</header>
+<div class="demo-note">Demo business. Fennick Coffee Co. and all of its documents are made up.</div>
+<main class="layout">
+  <section class="chat">
+    <div class="thread" id="thread">
+      <div class="intro">
+        <h1>Ask anything about our policies, prices and products</h1>
+        <p>Answers come only from the company's own documents: the employee handbook, the returns policy, the price list, the machine and grinder manuals and the delivery FAQ. Every answer shows where it came from. If the documents don't say, it tells you so.</p>
+        <ul class="suggest">
+          <li><button>How long do I have to return a grinder I haven't used?</button></li>
+          <li><button>What does error E03 mean on the E1?</button></li>
+          <li><button>How much is the bottomless portafilter?</button></li>
+          <li><button>How long is the warranty on the E1 espresso machine?</button></li>
+          <li><button>Can I carry unused holiday into next year?</button></li>
+          <li><button>Do you offer interest-free monthly payments?</button></li>
+        </ul>
+      </div>
+    </div>
+    <form class="ask" id="ask"><input id="q" autocomplete="off" placeholder="Ask a question" aria-label="Question"><button>Ask</button></form>
+    <div class="status" id="status"></div>
+  </section>
+  <aside class="viewer" id="viewer">
+    <div class="empty"><h2>Sources open here</h2>Click a number in an answer to see the page or section it came from, with the passage highlighted.</div>
+  </aside>
+</main>
+<script type="module">
+  import { startChat } from '/static/chat.js'
+  window.chat = startChat({ thread: document.getElementById('thread'), form: document.getElementById('ask'), input: document.getElementById('q'), viewer: document.getElementById('viewer'), status: document.getElementById('status') })
+</script>
+</body>
+</html>

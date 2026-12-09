@@ -1,0 +1,12 @@
+{
+  "addedAt": "2026-12-01T09:00:00.000Z",
+  "documents": [
+    { "file": "employee-handbook.docx" },
+    { "file": "returns-policy-2024.pdf", "supersededBy": "returns-policy-2026.pdf" },
+    { "file": "returns-policy-2026.pdf" },
+    { "file": "price-list-2026.pdf" },
+    { "file": "e1-user-manual.pdf" },
+    { "file": "g2-grinder-guide.pdf" },
+    { "file": "delivery-faq.md" }
+  ]
+}
