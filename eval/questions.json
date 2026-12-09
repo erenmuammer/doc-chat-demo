@@ -16,7 +16,7 @@
     { "id": "d13", "category": "direct", "question": "Can I use vinegar to descale the machine?", "must": [["\\bno\\b|not|don.t|do not"], ["seal"]], "sources": [{ "file": "e1-user-manual.pdf", "section": "9." }] },
     { "id": "d14", "category": "direct", "question": "What dose and yield does the manual recommend for a double espresso?", "must": [["18 ?g"], ["36 ?g"]], "sources": [{ "file": "e1-user-manual.pdf", "section": "5." }] },
     { "id": "d15", "category": "direct", "question": "How big is the water tank on the E1?", "must": [["1\\.8"]], "sources": [{ "file": "e1-user-manual.pdf" }] },
-    { "id": "d16", "category": "direct", "question": "Which grind setting should I use for French press on the G2?", "must": [["30 to 36|30-36|30 and 36|30–36"]], "sources": [{ "file": "g2-grinder-guide.pdf", "section": "3." }] },
+    { "id": "d16", "category": "direct", "question": "Which grind setting should I use for French press on the G2?", "must": [["30 to 36|30 ?(-|\\u2013) ?36|30 and 36"]], "sources": [{ "file": "g2-grinder-guide.pdf", "section": "3." }] },
     { "id": "d17", "category": "direct", "question": "Why won't my G2 grinder start?", "must": [["hopper"]], "sources": [{ "file": "g2-grinder-guide.pdf" }] },
     { "id": "d18", "category": "direct", "question": "How long will the burrs on the G2 Mini last?", "must": [["250 ?kg"]], "sources": [{ "file": "g2-grinder-guide.pdf", "section": "6." }] },
     { "id": "d19", "category": "direct", "question": "Do you deliver espresso machines to Ireland?", "must": [["\\bno\\b|not|only to"]], "sources": [{ "file": "delivery-faq.md", "section": "outside the UK" }, { "file": "delivery-faq.md", "section": "delivery cost" }] },

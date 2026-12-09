@@ -55,6 +55,16 @@ OpenAI-compatible API such as OpenAI or Groq (with `OPENAI_BASE_URL`,
 `none`. See `.env.example`. The numbers below were measured with the local model
 only; a different model needs its own evaluation run.
 
+### Hosting a public copy
+
+`vercel.json` and `api/index.mjs` run the demo as a read-only public site on
+Vercel, with a hosted model, because a serverless function can't run Ollama.
+It needs `LLM_PROVIDER=gemini`, `EMBED_PROVIDER=gemini`, `GEMINI_API_KEY`,
+`READ_ONLY=1` and limits such as `ASK_LIMIT_PER_IP_PER_HOUR=20` and
+`ASK_LIMIT_PER_DAY=300` set as Vercel environment variables, so the key stays on
+the server. I haven't deployed it yet (no API key for this demo), so treat this
+part as untested.
+
 ### Putting the widget on a website
 
 ```html
@@ -108,7 +118,30 @@ can be tested exactly. `npm run eval` needs Ollama running.
 
 ## Last evaluation
 
-EVAL_SUMMARY
+Run on 9 December 2026 with qwen2.5 7B and nomic-embed-text through Ollama, on
+a MacBook Pro (M3 Pro, 18 GB), with another project using the same model at
+the same time:
+
+| Check | Result |
+|---|---|
+| Answer correct (answerable questions) | 34 of 40 |
+| Citation points at the right document and section | 40 of 40 answers given |
+| Refused correctly (question not covered by the documents) | 9 of 11 |
+| Refused although the answer was in the documents | 0 |
+| All checks passed | 43 of 51 |
+| Median time per answer | 3.6 s |
+
+What it got wrong: three answers left out part of what the question asked
+(the reason vinegar is not allowed, the yield of a double espresso, that
+clearance items can't be returned unless faulty); both questions where the
+price list and the manual disagree about the warranty, where it gave only one
+of the two; one question built on a wrong assumption that it didn't correct;
+and two questions outside the documents that it answered anyway (one without
+inventing anything, one with a half-relevant rule about dispatch times).
+
+I tuned the prompt, the number of passages and the second-look threshold while
+running these questions, so expect lower numbers on new questions. On a real
+project the client's own questions are the test.
 
 The full list, including the questions that didn't pass, is in `eval/REPORT.md`.
 
@@ -135,7 +168,8 @@ The full list, including the questions that didn't pass, is in `eval/REPORT.md`.
   bigger library would need a proper vector database.
 - Other models. The evaluation numbers are for the local model named above. The
   Gemini and OpenAI-compatible providers are written to the providers' API
-  documentation but I haven't run the evaluation with them.
+  documentation but I haven't run them or the evaluation with them, and the
+  Vercel setup above hasn't been deployed.
 - Word files with complex layouts (text boxes, tables inside lists). The handbook
   here is plain headings, paragraphs and lists.
 - Load. Nothing here was tested with more than one person asking at a time.
