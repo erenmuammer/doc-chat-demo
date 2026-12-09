@@ -10,3 +10,6 @@ data/cache/
 # Recording scratch
 marketing/video/out/
 marketing/video/node_modules/
+
+# Upwork drafts stay local
+drafts/

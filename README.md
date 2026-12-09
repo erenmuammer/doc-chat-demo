@@ -5,6 +5,10 @@ business's own documents. Every answer shows where it came from, down to the
 page or section, and you can click through to the passage. When the documents
 don't contain the answer, it says so instead of guessing.
 
+![Document assistant: answers from your own documents, with the page they came from. 34 of 40 test questions answered correctly, 40 of 40 answers cited the right document and section, 9 of 11 questions outside the documents refused.](marketing/gallery/00-cover.png)
+
+[Watch the 60 second screen recording](marketing/doc-chat-demo.mp4) (no sound, captions under the picture).
+
 **This is a demo, not client work.** Fennick Coffee Co. is a made-up business. I
 wrote its seven documents myself for this demo: an employee handbook (Word), two
 versions of the returns policy, a price list, a machine manual and a grinder
@@ -27,6 +31,21 @@ warranty that the price list and the manual state differently.
   documents couldn't answer marked, so it's easy to see what's missing.
 - **Evaluation** (`eval/`): 51 written questions with expected answers, run
   automatically and scored by fixed rules. The latest report is `eval/REPORT.md`.
+
+## What it looks like
+
+An answer with its source: the cited PDF page opens next to it, with the passage
+highlighted and the quote the answer relies on above it.
+
+![An answer about the restocking fee, citing page 1 of the 2026 returns policy, with the passage highlighted on the page](marketing/gallery/01-answer-with-source.png)
+
+A question the documents don't cover: it says so and lists the passages it checked.
+
+![A question about interest-free payments, refused, with the closest passages listed](marketing/gallery/03-not-in-the-documents.png)
+
+More captures are in `marketing/gallery/`: the replaced 2024 policy marked as
+old, the admin page after adding a PDF, the widget on a plain web page and the
+evaluation run.
 
 ## Running it
 
@@ -164,8 +183,8 @@ The full list, including the questions that didn't pass, is in `eval/REPORT.md`.
 - Follow-up questions. Each question is answered on its own, so "and for the
   Pro?" after a question about the E1 won't work.
 - Large libraries. The demo library is 7 documents and 112 chunks, and the
-  search index lives in memory. That's fine for a few thousand pages; a much
-  bigger library would need a proper vector database.
+  search index lives in memory. I haven't measured where that gets too slow; a
+  much bigger library would need a proper vector database.
 - Other models. The evaluation numbers are for the local model named above. The
   Gemini and OpenAI-compatible providers are written to the providers' API
   documentation but I haven't run them or the evaluation with them, and the
