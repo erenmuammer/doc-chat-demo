@@ -10,7 +10,7 @@
 //                     an expected document (and section, where one is given).
 //   refused correctly unanswerable questions that were refused.
 //   false refusals    answerable questions that were refused.
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { loadEnv, root } from '../src/env.mjs'
@@ -23,6 +23,16 @@ const args = process.argv.slice(2)
 const only = args.flatMap((a, i) => (args[i - 1] === '--only' ? [a] : []))
 const { questions } = JSON.parse(readFileSync(path.join(root, 'eval', 'questions.json'), 'utf8'))
 const selected = only.length ? questions.filter((q) => only.includes(q.id)) : questions
+
+// --report: rebuild eval/REPORT.md from the latest saved result, without running anything
+if (args.includes('--report')) {
+  const dir = path.join(root, 'eval', 'results')
+  const f = readdirSync(dir).filter((x) => x.endsWith('.json')).sort().pop()
+  const saved = JSON.parse(readFileSync(path.join(dir, f), 'utf8'))
+  writeFileSync(path.join(root, 'eval', 'REPORT.md'), report(saved.summary, saved.byCategory, saved.results))
+  console.log(`Rebuilt eval/REPORT.md from eval/results/${f}`)
+  process.exit(0)
+}
 
 // A fresh copy of the demo library, so uploads made in the admin page do not change the result.
 const app = await createApp({ dataDir: mkdtempSync(path.join(os.tmpdir(), 'docchat-eval-')) })
@@ -120,6 +130,10 @@ Run on ${s.date} against the Fennick Coffee Co. demo library (7 documents, all m
 Answers by ${s.model}. Search by keyword${s.embeddings ? ` and by meaning with ${s.embeddings}` : ' only'}.
 Questions and expected answers: \`eval/questions.json\`. Raw output: \`eval/results/\`.
 Every answer is scored by fixed rules (required words or numbers, the cited file and section), not by another model.
+The rules are strict: "No, you cannot use vinegar" fails because the expected answer also gives the reason (it damages the seals).
+
+I built and tuned the pipeline while running these questions (prompt wording, number of passages, the second-look threshold),
+so these numbers are likely better than what the same setup scores on new questions. On a real project, the client's own questions are the test.
 
 ## Results
 

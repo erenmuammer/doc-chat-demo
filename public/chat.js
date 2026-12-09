@@ -50,16 +50,16 @@ export function startChat({ thread, form, input, viewer, status, onOpenViewer, b
       const c = r.citations[Number(b.dataset.n) - 1]
       document.querySelectorAll('.cite.on, .sources button.on').forEach((x) => x.classList.remove('on'))
       el.querySelectorAll(`[data-n="${b.dataset.n}"]`).forEach((x) => x.classList.add('on'))
-      openPassage(c.chunkId)
+      openPassage(c.chunkId, c.quotes)
     })
     // The first source opens straight away, so the evidence is on screen.
     if (r.citations[0] && !onOpenViewer) {
       el.querySelector('[data-n="1"]')?.classList.add('on')
-      openPassage(r.citations[0].chunkId)
+      openPassage(r.citations[0].chunkId, r.citations[0].quotes)
     }
   }
 
-  async function openPassage(chunkId) {
+  async function openPassage(chunkId, quotes = []) {
     onOpenViewer?.()
     viewer.innerHTML = '<div class="empty">Opening the source...</div>'
     const res = await fetch(base + '/api/passage?chunk=' + encodeURIComponent(chunkId))
@@ -67,7 +67,7 @@ export function startChat({ thread, form, input, viewer, status, onOpenViewer, b
     if (!res.ok) { viewer.innerHTML = `<div class="empty">${esc(p.error)}</div>`; return }
     const warn = p.doc.status === 'superseded' ? `<div class="warn">This is an old version${p.doc.supersededBy ? `. It was replaced by ${esc(p.doc.supersededBy.title)}` : ''}.</div>` : ''
     viewer.innerHTML = `<div class="vhead"><div class="doc">${esc(p.doc.title)}</div>
-      <div class="loc">${esc(p.doc.filename)} &middot; ${esc(p.location.label)}<a class="open" href="${base}${p.fileUrl}${p.doc.kind === 'pdf' ? '#page=' + p.location.page : ''}" target="_blank" rel="noopener">Open original</a></div>${warn}</div>
+      <div class="loc">${esc(p.doc.filename)} &middot; ${esc(p.location.label)}<a class="open" href="${base}${p.fileUrl}${p.doc.kind === 'pdf' ? '#page=' + p.location.page : ''}" target="_blank" rel="noopener">Open original</a></div>${warn}${quotes.length ? `<div class="quote">Quote found in this document: “${esc(quotes[0])}”</div>` : ''}</div>
       <div class="vbody"></div>`
     const body = viewer.querySelector('.vbody')
     viewer.scrollTop = 0

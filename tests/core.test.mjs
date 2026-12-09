@@ -13,7 +13,7 @@ import { root } from '../src/env.mjs'
 import { parseFile } from '../src/parse.mjs'
 import { Library } from '../src/library.mjs'
 import { SearchIndex } from '../src/search.mjs'
-import { answer, parseReply, looksAnswerable, REFUSAL_TEXT, NOT_FOUND } from '../src/answer.mjs'
+import { answer, looksAnswerable, quoteInSource, unsupportedNumbers, REFUSAL_TEXT } from '../src/answer.mjs'
 import { tokens } from '../src/text.mjs'
 import { createApp } from '../src/app.mjs'
 
@@ -103,17 +103,21 @@ test('stemming makes "refunded" match "refund"', () => {
 })
 
 // ---------------------------------------------------------------- refusal rules
-test('parseReply: the not-found marker is a refusal', () => {
-  assert.equal(parseReply(NOT_FOUND, 4).refused, true)
-  assert.equal(parseReply(`  ${NOT_FOUND}.  `, 4).refused, true)
-  assert.equal(parseReply('', 4).refused, true)
+const NOT_FOUND = JSON.stringify({ found: false, quotes: [], answer: '' })
+const reply = (answer, quotes) => JSON.stringify({ found: true, quotes, answer })
+// Finds the number the prompt gave to the first source whose title starts with `title`.
+const sourceNo = (user, title) => Number([...user.matchAll(/^\[(\d+)\] ([^|]+)\|/gm)].find((m) => m[2].trim().startsWith(title))[1])
+const RETURN_45 = 'You can return any unused item within 45 days of the day it was delivered to you'
+
+test('quotes are found despite case, punctuation and line breaks', () => {
+  assert.ok(quoteInSource('you can return ANY unused item within 45 days', 'You can return any unused item within\n45 days of the day.'))
+  assert.ok(!quoteInSource('You can return any item within 90 days', 'You can return any unused item within 45 days of the day.'))
 })
 
-test('parseReply: citations to sources that were not given are removed', () => {
-  const r = parseReply('It is 45 days [2]. Also see [9]. And [1, 7].', 4)
-  assert.equal(r.refused, false)
-  assert.deepEqual(r.cited, [2, 1])
-  assert.equal(r.text, 'It is 45 days [2]. Also see. And [1].')
+test('numbers in an answer must be in the cited passage or the question', () => {
+  assert.deepEqual(unsupportedNumbers('It costs £1,099.00 [1].', ['E1 Pro + G2 | £1,099.00'], 'price?'), [])
+  assert.deepEqual(unsupportedNumbers('Order by 22 December [1].', ['Orders placed before 13:00 leave the same day.'], 'when?'), ['22'])
+  assert.deepEqual(unsupportedNumbers('It is 15%, not 25% [1].', ['a restocking fee of 15%'], 'Why is it 25%?'), [])
 })
 
 test('looksAnswerable: nothing related means no', () => {
@@ -124,7 +128,7 @@ test('looksAnswerable: nothing related means no', () => {
 })
 
 test('a question with nothing related is refused without calling the model', async () => {
-  const chat = fakeChat(() => 'should not be called [1]')
+  const chat = fakeChat(() => reply('should not be called [1]', []))
   const r = await answer('Who won the football world cup in 1966?', { index, chat })
   assert.equal(r.refused, true)
   assert.equal(r.answer, REFUSAL_TEXT)
@@ -139,32 +143,72 @@ test('the model saying not found becomes a refusal', async () => {
   assert.equal(chat.calls, 1)
 })
 
-test('an answer without citations gets one retry, then is refused', async () => {
-  const chat = fakeChat(() => 'You have 45 days.')
+test('a quote that is not in the source is rejected, retried once, then refused', async () => {
+  const chat = fakeChat((user) => reply('You have 90 days [1].', [{ source: 1, text: 'Unused items can be returned within 90 days of purchase.' }]))
   const r = await answer('How long do I have to return an unused grinder?', { index, chat })
   assert.equal(chat.calls, 2)
   assert.equal(r.refused, true)
-  assert.match(r.reason, /no valid citation/)
+  assert.match(r.reason, /word for word/)
 })
 
-test('a retry that adds citations is accepted', async () => {
-  const chat = fakeChat((user, n) => (n === 1 ? 'You have 45 days.' : 'You have 45 days [1].'))
+test('an answer with a number that is not in the cited passage is refused', async () => {
+  const chat = fakeChat((user) => {
+    const n = sourceNo(user, 'Returns and Refunds Policy')
+    return reply(`You have 60 days [${n}].`, [{ source: n, text: RETURN_45 }])
+  })
+  const r = await answer('How long do I have to return an unused grinder?', { index, chat })
+  assert.equal(r.refused, true)
+  assert.match(r.reason, /contains 60/)
+})
+
+test('a retry that fixes the problem is accepted', async () => {
+  const chat = fakeChat((user, call) => {
+    const n = sourceNo(user, 'Returns and Refunds Policy')
+    return call === 1 ? reply(`You have 45 days [${n}].`, [{ source: n, text: 'Returns are accepted for 45 days.' }]) : reply(`You have 45 days [${n}].`, [{ source: n, text: RETURN_45 }])
+  })
   const r = await answer('How long do I have to return an unused grinder?', { index, chat })
   assert.equal(r.refused, false)
+  assert.equal(r.attempts, 2)
   assert.equal(r.citations.length, 1)
 })
 
-test('an answer citing only sources that do not exist is refused', async () => {
-  const chat = fakeChat(() => 'You have 45 days [12].')
+test('a wrong source number is replaced by the source the quote is really in', async () => {
+  const chat = fakeChat(() => reply('You have 45 days [12].', [{ source: 12, text: RETURN_45 }]))
   const r = await answer('How long do I have to return an unused grinder?', { index, chat })
-  assert.equal(r.refused, true)
+  assert.equal(r.refused, false)
+  assert.equal(r.answer, 'You have 45 days [1].')
+  assert.equal(r.citations[0].filename, 'returns-policy-2026.pdf')
 })
 
-test('citations are renumbered in order and point at the passage', async () => {
+test('an answer without source numbers is cited from its verified quotes', async () => {
+  const chat = fakeChat(() => reply('You have 45 days.', [{ source: 1, text: RETURN_45 }]))
+  const r = await answer('How long do I have to return an unused grinder?', { index, chat })
+  assert.equal(r.refused, false)
+  assert.equal(r.answer, 'You have 45 days [1].')
+})
+
+test('a refusal gets a second look only when search found something very close', async () => {
+  const real = await index.search('Why is the restocking fee for used machines 25%?')
+  const stub = (sim) => ({ library: lib, search: async () => ({ hits: real.hits, signals: { bestCoverage: 1, bestSimilarity: sim } }) })
+  const fix = (user, call) => {
+    if (call === 1) return NOT_FOUND
+    const n = sourceNo(user, 'Returns and Refunds Policy')
+    return reply(`No, the restocking fee is 15%, not 25% [${n}].`, [{ source: n, text: 'We charge a restocking fee of 15% of the price you paid' }])
+  }
+  const close = fakeChat(fix)
+  const r1 = await answer('Why is the restocking fee for used machines 25%?', { index: stub(0.75), chat: close })
+  assert.equal(close.calls, 2)
+  assert.equal(r1.refused, false)
+  const far = fakeChat(fix)
+  const r2 = await answer('Why is the restocking fee for used machines 25%?', { index: stub(0.6), chat: far })
+  assert.equal(far.calls, 1)
+  assert.equal(r2.refused, true)
+})
+
+test('citations are renumbered in order and carry the verified quote', async () => {
   const chat = fakeChat((user) => {
-    const srcs = [...user.matchAll(/^\[(\d+)\] ([^|]+)\|/gm)].map((m) => [Number(m[1]), m[2].trim()])
-    const cur = srcs.find(([, t]) => t.startsWith('Returns and Refunds Policy'))[0]
-    return `Unused items can be returned within 45 days [${cur}].`
+    const n = sourceNo(user, 'Returns and Refunds Policy')
+    return '```json\n' + reply(`Unused items can be returned within 45 days [${n}].`, [{ source: n, text: RETURN_45 }]) + '\n```'
   })
   const r = await answer('How long do I have to return an unused grinder?', { index, chat })
   assert.equal(r.refused, false)
@@ -172,14 +216,14 @@ test('citations are renumbered in order and point at the passage', async () => {
   assert.equal(r.citations[0].n, 1)
   assert.equal(r.citations[0].filename, 'returns-policy-2026.pdf')
   assert.equal(typeof r.citations[0].page, 'number')
-  assert.match(r.citations[0].quote, /45 days/)
+  assert.deepEqual(r.citations[0].quotes, [RETURN_45])
 })
 
-test('superseded sources are labelled as such in the prompt', async () => {
+test('superseded sources are labelled as such in the prompt, with what replaced them', async () => {
   let seen = ''
   const chat = fakeChat((user) => { seen = user; return NOT_FOUND })
   await answer('What was the restocking fee in the 2024 returns policy?', { index, chat })
-  assert.match(seen, /Returns Policy, Effective 1 January 2024 \| page \d[^\n]*SUPERSEDED/)
+  assert.match(seen, /Returns Policy, Effective 1 January 2024 \| page \d[^\n]*SUPERSEDED, old version, replaced by "Returns and Refunds Policy/)
 })
 
 // ---------------------------------------------------------------- library changes
@@ -215,11 +259,11 @@ test('a new document is searchable straight after it is added', async () => {
 })
 
 // ---------------------------------------------------------------- HTTP
-test('HTTP: ask, open the cited passage, admin upload needs the token', async () => {
+test('HTTP: ask, open the cited passage, admin upload needs the token, questions are logged', async () => {
   process.env.QUIET = '1'
   const chat = fakeChat((user) => {
-    const m = user.match(/^\[(\d+)\] Fennick E1 Espresso Machine[^\n]*\n[^]*?E03/m)
-    return m ? `E03 means the pump has overheated [${m[1]}].` : NOT_FOUND
+    const m = user.match(/^\[(\d+)\] Fennick E1 Espresso Machine[^\n]*\n[^]*?E03 \| Pump has overheated/m)
+    return m ? reply(`E03 means the pump has overheated [${m[1]}].`, [{ source: Number(m[1]), text: 'E03 | Pump has overheated' }]) : NOT_FOUND
   })
   const app = await createApp({ dataDir: tmp(), chat, embedder: null, adminToken: 'secret-test-token' })
   const server = http.createServer(app.handle).listen(0)
@@ -241,6 +285,28 @@ test('HTTP: ask, open the cited passage, admin upload needs the token', async ()
     assert.equal(ok.status, 201)
     const added = await ok.json()
     assert.equal(added.document.pageCount, 1)
+
+    const log = await (await fetch(base + '/api/admin/questions', { headers: { 'x-admin-token': 'secret-test-token' } })).json()
+    assert.equal(log.questions[0].q, 'What does error E03 mean?')
+    assert.equal(log.questions[0].refused, false)
+  } finally {
+    server.close()
+  }
+})
+
+test('HTTP: the public demo limit stops a visitor after the set number of questions', async () => {
+  process.env.QUIET = '1'
+  process.env.ASK_LIMIT_PER_IP_PER_HOUR = '2'
+  const app = await createApp({ dataDir: tmp(), chat: fakeChat(() => NOT_FOUND), embedder: null })
+  delete process.env.ASK_LIMIT_PER_IP_PER_HOUR
+  const server = http.createServer(app.handle).listen(0)
+  const ask = () => fetch(`http://127.0.0.1:${server.address().port}/api/ask`, { method: 'POST', body: JSON.stringify({ question: 'What does error E03 mean?' }) })
+  try {
+    assert.equal((await ask()).status, 200)
+    assert.equal((await ask()).status, 200)
+    const third = await ask()
+    assert.equal(third.status, 429)
+    assert.match((await third.json()).error, /limit for this public demo/)
   } finally {
     server.close()
   }

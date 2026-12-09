@@ -48,9 +48,9 @@ async function ask(q, { open = null } = {}) {
 await ask('What is the restocking fee if I return a used espresso machine?')
 await shot('01-answer-with-source')
 
-// 2. Two documents disagree: the answer says so and cites both
-await ask('How long is the warranty on the Fennick E1 espresso machine?', { open: 2 })
-await shot('02-documents-disagree')
+// 2. The superseded policy: asked about the old rule, it answers from the old document and says so
+await ask('What was the restocking fee under the 2024 returns policy?')
+await shot('02-old-policy-marked')
 
 // 3. Not in the documents: it says so instead of guessing
 await ask('Do you offer interest-free monthly payments on machines?')

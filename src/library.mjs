@@ -124,7 +124,8 @@ export class Library {
   // Back to the demo document set in data/seed (manifest.json says which
   // document replaces which).
   async resetToSeed() {
-    rmSync(this.dir, { recursive: true, force: true })
+    rmSync(this.filesDir, { recursive: true, force: true })
+    rmSync(this.indexFile, { force: true })
     this.docs = []
     const manifest = JSON.parse(readFileSync(path.join(this.seedDir, 'manifest.json'), 'utf8'))
     const ids = {}

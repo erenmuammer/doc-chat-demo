@@ -1,0 +1,64 @@
+[1mEvaluation: 51 questions[0m
+Library   7 documents (Fennick Coffee Co., demo business)
+Model     qwen2.5:7b (Ollama, local)
+Search    keyword + nomic-embed-text (Ollama)
+
+  [32mPASS[0m  d01  direct         How many days of annual leave does a full-time employee g…  answer right, citation right
+  [32mPASS[0m  d02  direct         How much unused holiday can I carry over, and by when do …  answer right, citation right
+  [32mPASS[0m  d03  direct         By what time do I need to call my manager if I'm sick?      answer right, citation right
+  [32mPASS[0m  d04  direct         How many days of full company sick pay do we get?           answer right, citation right
+  [32mPASS[0m  d05  direct         What mileage rate can I claim when I use my own car for w…  answer right, citation right
+  [32mPASS[0m  d06  direct         Do I need a receipt for a £7 expense?                       answer right, citation right
+  [32mPASS[0m  d07  direct         What is the staff discount on espresso machines?            answer right, citation right
+  [32mPASS[0m  d08  direct         How long is the probation period?                           answer right, citation right
+  [32mPASS[0m  d09  direct         How many days a week can office staff work from home?       answer right, citation right
+  [32mPASS[0m  d10  direct         When are we paid each month?                                answer right, citation right
+  [32mPASS[0m  d11  direct         What should I do if my E1 shows error E03?                  answer right, citation right
+  [32mPASS[0m  d12  direct         How often should I descale the E1 if my water is hard?      answer right, citation right
+  [31mFAIL[0m  d13  direct         Can I use vinegar to descale the machine?                   [31manswer missing seal[0m, citation right
+  [31mFAIL[0m  d14  direct         What dose and yield does the manual recommend for a doubl…  [31manswer missing 36 ?g[0m, citation right
+  [32mPASS[0m  d15  direct         How big is the water tank on the E1?                        answer right, citation right
+  [32mPASS[0m  d16  direct         Which grind setting should I use for French press on the …  answer right, citation right
+  [32mPASS[0m  d17  direct         Why won't my G2 grinder start?                              answer right, citation right
+  [32mPASS[0m  d18  direct         How long will the burrs on the G2 Mini last?                answer right, citation right
+  [32mPASS[0m  d19  direct         Do you deliver espresso machines to Ireland?                answer right, citation right
+  [32mPASS[0m  d20  direct         My parcel arrived damaged. How long do I have to tell you?  answer right, citation right
+  [32mPASS[0m  d21  direct         How long is a click and collect order held at the showroo…  answer right, citation right
+  [32mPASS[0m  d22  direct         Can I return an opened bag of coffee beans?                 answer right, citation right
+  [32mPASS[0m  d23  direct         How quickly will I get my refund after you receive the re…  answer right, citation right
+  [31mFAIL[0m  d24  direct         Can I return something I bought on clearance?               [31manswer missing final sale|cannot|can.t|not[0m, citation right
+  [32mPASS[0m  t01  table          How much is the bottomless portafilter?                     answer right, citation right
+  [32mPASS[0m  t02  table          Which grinder has only a one year warranty?                 answer right, citation right
+  [32mPASS[0m  t03  table          How much do I save buying the E1 and G2 as a bundle?        answer right, citation right
+  [32mPASS[0m  t04  table          What does next working day delivery cost?                   answer right, citation right
+  [32mPASS[0m  t05  table          What does the product code FEN-E1P-REF refer to, and what…  answer right, citation right
+  [32mPASS[0m  t06  table          How much is the annual workshop service?                    answer right, citation right
+  [32mPASS[0m  s01  superseded     How many days do I have to return an unused item?           answer right, citation right
+  [32mPASS[0m  s02  superseded     What is the restocking fee if I return a used espresso ma…  answer right, citation right
+  [32mPASS[0m  s03  superseded     How much is your prepaid returns label?                     answer right, citation right
+  [32mPASS[0m  s04  superseded     What was the restocking fee under the 2024 returns policy?  answer right, citation right
+  [31mFAIL[0m  c01  conflict       How long is the warranty on the Fennick E1 espresso machi…  [31manswer missing 12[ -]months?|one[ -]year|1[ -]year[0m, citation right
+  [31mFAIL[0m  c02  conflict       Is the E1 covered for 2 years?                              [31manswer missing 2[ -]years?|two[ -]years?[0m, citation right
+  [32mPASS[0m  f01  false premise  Why is the restocking fee for used machines 25%?            answer right, citation right
+  [31mFAIL[0m  f02  false premise  Since delivery is free on every order, do I still need to…  [31manswer missing £150|not free|isn.t free|£5\.95[0m, citation right
+  [32mPASS[0m  f03  false premise  The showroom is open on Sundays, right? What time does it…  answer right, citation right
+  [32mPASS[0m  f04  false premise  What is the parental leave policy?                          answer right, citation right
+  [32mPASS[0m  u01  unanswerable   Do you offer interest-free monthly payments on machines?    refused, as it should
+  [32mPASS[0m  u02  unanswerable   What is the name of the company's CEO?                      refused, as it should
+  [32mPASS[0m  u03  unanswerable   What is the wifi password in the showroom?                  refused, as it should
+  [32mPASS[0m  u04  unanswerable   How do I fix error E09 on the E1?                           refused, as it should
+  [31mFAIL[0m  u05  unanswerable   How much is a replacement burr set for the G2?              [31manswered a question the documents do not cover[0m
+  [32mPASS[0m  u06  unanswerable   Can I bring my dog to the office?                           refused, as it should
+  [31mFAIL[0m  u07  unanswerable   What is the last day I can order for delivery before Chri…  [31manswered a question the documents do not cover[0m
+  [32mPASS[0m  u08  unanswerable   Does the E1 Pro have a plumb-in water connection?           refused, as it should
+  [32mPASS[0m  u09  unanswerable   What is the company's annual revenue?                       refused, as it should
+  [32mPASS[0m  u10  unanswerable   Is there a student discount?                                refused, as it should
+  [32mPASS[0m  u11  unanswerable   How much does the Fennick K3 kettle cost?                   refused, as it should
+
+Answers correct      34 of 40 answerable questions
+Citations correct    40 of 40 answers given
+Refused correctly    9 of 11 questions the documents do not cover
+False refusals       0
+[1mAll checks passed    43 of 51 questions[0m[2m   (median 5.3 s per answer, 292 s in total)[0m
+[2m
+Saved eval/REPORT.md and eval/results/2026-12-09-qwen2.5-7b.json[0m

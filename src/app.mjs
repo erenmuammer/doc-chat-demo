@@ -1,5 +1,5 @@
 // HTTP routes for the chat page, the admin page, the widget and the API.
-import { createReadStream, existsSync, statSync } from 'node:fs'
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { root } from './env.mjs'
 import { Library } from './library.mjs'
@@ -17,6 +17,28 @@ export async function createApp({ dataDir = path.join(root, 'data', 'library'), 
   if (embedder === undefined) embedder = makeEmbedder(process.env.CACHE_DIR || path.join(root, 'data', 'cache'))
   const index = new SearchIndex(library, { embedder })
   chat = chat || makeChat()
+  const questionLog = path.join(dataDir, 'questions.jsonl')
+  // Limits for a public demo, so one visitor can't use up a free API quota.
+  // 0 means no limit (the default when you run it yourself).
+  const perHour = Number(process.env.ASK_LIMIT_PER_IP_PER_HOUR || 0)
+  const perDay = Number(process.env.ASK_LIMIT_PER_DAY || 0)
+  const hits = new Map()
+  let day = { date: '', count: 0 }
+  const overLimit = (req) => {
+    const today = new Date().toISOString().slice(0, 10)
+    if (day.date !== today) day = { date: today, count: 0 }
+    if (perDay && day.count >= perDay) return 'The public demo has answered its share of questions for today. Please try again tomorrow, or run it yourself (see README).'
+    if (perHour) {
+      const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim()
+      const now = Date.now()
+      const list = (hits.get(ip) || []).filter((t) => now - t < 3600000)
+      if (list.length >= perHour) return `You've asked ${perHour} questions in the last hour, the limit for this public demo. Please try again a little later.`
+      list.push(now)
+      hits.set(ip, list)
+    }
+    day.count++
+    return null
+  }
   const businessName = process.env.BUSINESS_NAME || 'Fennick Coffee Co.'
 
   const json = (res, status, body) => {
@@ -60,8 +82,12 @@ export async function createApp({ dataDir = path.join(root, 'data', 'library'), 
 
       if (req.method === 'POST' && p === '/api/ask') {
         const body = JSON.parse((await readBody(req, 20000)).toString() || '{}')
+        const limited = overLimit(req)
+        if (limited) return json(res, 429, { error: limited })
         const result = await answer(body.question, { index, chat })
-        log({ q: result.question, refused: result.refused, cites: result.citations.map((c) => c.location), ms: result.ms })
+        const entry = { t: new Date().toISOString(), q: result.question, refused: result.refused, cites: result.citations.map((c) => `${c.filename}, ${c.location}`), ms: result.ms }
+        log(entry)
+        try { mkdirSync(dataDir, { recursive: true }); appendFileSync(questionLog, JSON.stringify(entry) + '\n') } catch {}
         return json(res, 200, result)
       }
 
@@ -109,6 +135,11 @@ export async function createApp({ dataDir = path.join(root, 'data', 'library'), 
           const body = JSON.parse((await readBody(req, 5000)).toString() || '{}')
           library.setStatus(decodeURIComponent(m[1]), body.status === 'superseded' ? 'superseded' : 'current', body.supersededBy || null)
           return json(res, 200, { ok: true })
+        }
+        // Questions people asked, newest first, so it's easy to see what the documents are missing.
+        if (req.method === 'GET' && p === '/api/admin/questions') {
+          const lines = existsSync(questionLog) ? readFileSync(questionLog, 'utf8').trim().split('\n').filter(Boolean) : []
+          return json(res, 200, { questions: lines.slice(-200).reverse().map((l) => JSON.parse(l)) })
         }
         if (req.method === 'POST' && p === '/api/admin/reset') {
           await library.resetToSeed()

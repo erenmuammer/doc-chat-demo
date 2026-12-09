@@ -47,10 +47,10 @@ async function post(url, body, headers = {}) {
 function ollamaChat(baseUrl, model) {
   return {
     name: `${model} (Ollama, local)`,
-    async complete(system, user) {
+    async complete(system, user, { json = false } = {}) {
       const r = await post(`${baseUrl}/api/chat`, {
-        model, stream: false, keep_alive: '30m',
-        options: { temperature: 0, num_ctx: 8192, seed: 7 },
+        model, stream: false, keep_alive: '30m', ...(json ? { format: 'json' } : {}),
+        options: { temperature: 0, num_ctx: Number(process.env.OLLAMA_NUM_CTX || 8192), seed: 7 },
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       })
       return r.message.content
@@ -61,11 +61,11 @@ function ollamaChat(baseUrl, model) {
 function geminiChat(key, model) {
   return {
     name: `${model} (Gemini API)`,
-    async complete(system, user) {
+    async complete(system, user, { json = false } = {}) {
       const r = await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: 'user', parts: [{ text: user }] }],
-        generationConfig: { temperature: 0 },
+        generationConfig: { temperature: 0, ...(json ? { responseMimeType: 'application/json' } : {}) },
       }, { 'x-goog-api-key': key })
       return (r.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('')
     },
@@ -75,9 +75,9 @@ function geminiChat(key, model) {
 function openaiChat(baseUrl, key, model) {
   return {
     name: `${model} (${new URL(baseUrl).host})`,
-    async complete(system, user) {
+    async complete(system, user, { json = false } = {}) {
       const r = await post(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
-        model, temperature: 0,
+        model, temperature: 0, ...(json ? { response_format: { type: 'json_object' } } : {}),
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       }, { authorization: `Bearer ${key}` })
       return r.choices[0].message.content

@@ -23,6 +23,8 @@ warranty that the price list and the manual state differently.
   answers from the new one but can still say what the old rule was.
 - **Website widget** (`/demo-site`): the same assistant on a plain web page,
   added with one script tag.
+- **Question log** (on the admin page): recent questions, with the ones the
+  documents couldn't answer marked, so it's easy to see what's missing.
 - **Evaluation** (`eval/`): 51 written questions with expected answers, run
   automatically and scored by fixed rules. The latest report is `eval/REPORT.md`.
 
@@ -78,14 +80,21 @@ Set `ADMIN_TOKEN` in `.env`. The admin page then has to be opened as
 3. **Search.** Keyword search (BM25) and search by meaning (embeddings) run side
    by side and their rankings are merged. Old versions of a document rank a
    little lower (`src/search.mjs`).
-4. **Answer.** The model gets the six best passages, numbered, each labelled with
-   its document, page and whether it's current or superseded. It must cite a
-   number after every sentence or reply that the documents don't say
-   (`src/answer.mjs`).
-5. **Checks in code, not only in the prompt.** If nothing in the library is
-   related to the question, it refuses without calling the model. Citations to
-   passages the model wasn't given are removed. An answer with no valid citation
-   is never shown: the model gets one retry, then the reply is a refusal.
+4. **Answer.** The model gets the eight best passages (at most four from one
+   document), numbered, each labelled with its document, page and whether it's
+   current or superseded. It replies in JSON: first the sentences it relies on,
+   copied word for word, then a short answer with source numbers, or "not
+   found" (`src/answer.mjs`).
+5. **Checks in code, not only in the prompt.**
+   - If nothing in the library is related to the question, it refuses without
+     calling the model.
+   - Every quote is looked up in the passages. A quote that isn't there is
+     dropped, and only passages with a quote that was found can be cited.
+   - Every number in the answer (prices, days, percentages, times) must appear in
+     a cited passage or in the question.
+   - An answer that fails a check is never shown. The model gets one retry with
+     the reason, then the reply is a refusal.
+   The chat shows the checked quote above the cited page.
 
 ## Tests
 
@@ -117,4 +126,16 @@ The full list, including the questions that didn't pass, is in `eval/REPORT.md`.
 
 ## What I didn't test
 
-LIMITS
+- Scanned PDFs. The demo reads PDFs that contain text; a scanned page needs OCR
+  first, and the admin page says so when a file has no text.
+- Follow-up questions. Each question is answered on its own, so "and for the
+  Pro?" after a question about the E1 won't work.
+- Large libraries. The demo library is 7 documents and 112 chunks, and the
+  search index lives in memory. That's fine for a few thousand pages; a much
+  bigger library would need a proper vector database.
+- Other models. The evaluation numbers are for the local model named above. The
+  Gemini and OpenAI-compatible providers are written to the providers' API
+  documentation but I haven't run the evaluation with them.
+- Word files with complex layouts (text boxes, tables inside lists). The handbook
+  here is plain headings, paragraphs and lists.
+- Load. Nothing here was tested with more than one person asking at a time.

@@ -28,7 +28,7 @@ const PLAN = [
   ['01', 5.0, 'Fennick Coffee Co. is a made-up business. Its handbook, policies, price list and manuals are the only source.'],
   ['02', 5.5, 'Ask a question in plain English.'],
   ['03', 7.0, 'The answer cites the document and page, and the cited passage opens beside it.'],
-  ['04', 8.5, 'The price list says 2 years, the manual says 12 months. It says the documents disagree and shows both.'],
+  ['04', 8.5, 'The 2024 returns policy was replaced but is still on file. Ask about the old rule and it says it\u2019s the old one.'],
   ['05', 6.5, 'When the documents don’t say, it says so instead of guessing.'],
   ['06', 7.0, 'A new PDF on the admin page is read and indexed in seconds.'],
   ['07', 7.0, 'The same question that was refused a moment ago now has an answer, with the page.'],
@@ -98,24 +98,23 @@ async function record() {
   await sleep(3500)
   await cut()
 
-  // 04: documents that disagree
+  // 04: a question about the old, superseded policy
   await page.goto(base + '/', { waitUntil: 'networkidle0' })
   await page.click('#q')
-  await page.keyboard.type('How long is the warranty on the Fennick E1 espresso machine?')
+  await page.keyboard.type('What was the restocking fee under the 2024 returns policy?')
   await page.keyboard.press('Enter')
   await waitAnswer()
   await sleep(2200)
   await rec('04')
-  await sleep(1500)
-  await moveToEl('.sources button[data-n="2"]')
-  await page.click('.sources button[data-n="2"]')
-  await sleep(4000)
+  await sleep(1200)
+  await moveToEl('.vhead .warn')
+  await sleep(4500)
   await cut()
 
   // 05: not in the documents
   await page.goto(base + '/', { waitUntil: 'networkidle0' })
   await page.click('#q')
-  await page.keyboard.type('What is the last day I can order for delivery before Christmas?')
+  await page.keyboard.type('Until when can I return a gift bought in December?')
   await page.keyboard.press('Enter')
   await waitAnswer()
   await sleep(300)
@@ -144,7 +143,7 @@ async function record() {
   // 07: the same question again
   await page.goto(base + '/', { waitUntil: 'networkidle0' })
   await page.click('#q')
-  await page.keyboard.type('What is the last day I can order for delivery before Christmas?')
+  await page.keyboard.type('Until when can I return a gift bought in December?')
   await page.keyboard.press('Enter')
   await waitAnswer()
   await sleep(2200)

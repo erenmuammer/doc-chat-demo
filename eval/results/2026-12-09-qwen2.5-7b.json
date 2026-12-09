@@ -1,0 +1,806 @@
+{
+  "summary": {
+    "questions": 51,
+    "answerable": 40,
+    "unanswerable": 11,
+    "answerCorrect": 34,
+    "citationCorrect": 40,
+    "answered": 40,
+    "refusedCorrectly": 9,
+    "falseRefusals": 0,
+    "overallCorrect": 43,
+    "medianSeconds": 5.329,
+    "totalSeconds": 292,
+    "model": "qwen2.5:7b (Ollama, local)",
+    "embeddings": "nomic-embed-text (Ollama)",
+    "date": "2026-12-09"
+  },
+  "byCategory": {
+    "direct": {
+      "total": 24,
+      "ok": 21
+    },
+    "table": {
+      "total": 6,
+      "ok": 6
+    },
+    "superseded": {
+      "total": 4,
+      "ok": 4
+    },
+    "conflict": {
+      "total": 2,
+      "ok": 0
+    },
+    "false premise": {
+      "total": 4,
+      "ok": 3
+    },
+    "unanswerable": {
+      "total": 11,
+      "ok": 9
+    }
+  },
+  "results": [
+    {
+      "id": "d01",
+      "category": "direct",
+      "question": "How many days of annual leave does a full-time employee get?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "A full-time employee gets 25 days of annual leave a year plus 8 UK bank holidays. After 5 years of service, they can get up to a maximum of 30 days [1].",
+      "citations": [
+        "employee-handbook.docx, section 5. Annual leave > 5.1 How much leave you get"
+      ],
+      "ms": 7188
+    },
+    {
+      "id": "d02",
+      "category": "direct",
+      "question": "How much unused holiday can I carry over, and by when do I have to use it?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You can carry up to 5 days of unused leave into the next leave year [1]. These days must be used by 31 March, or they are lost [1].",
+      "citations": [
+        "employee-handbook.docx, section 5. Annual leave > 5.3 Carrying leave over"
+      ],
+      "ms": 5947
+    },
+    {
+      "id": "d03",
+      "category": "direct",
+      "question": "By what time do I need to call my manager if I'm sick?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You need to call your manager before 9:00 on your first day of absence, or at least 1 hour before your shift starts [1].",
+      "citations": [
+        "employee-handbook.docx, section 6. Sickness > 6.1 Telling us you are ill"
+      ],
+      "ms": 6040
+    },
+    {
+      "id": "d04",
+      "category": "direct",
+      "question": "How many days of full company sick pay do we get?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "We get up to 10 working days of full company sick pay [1].",
+      "citations": [
+        "employee-handbook.docx, section 6. Sickness > 6.3 Sick pay"
+      ],
+      "ms": 5906
+    },
+    {
+      "id": "d05",
+      "category": "direct",
+      "question": "What mileage rate can I claim when I use my own car for work?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You can claim 45p per mile for the first 10,000 business miles in a tax year and 25p per mile after that [1].",
+      "citations": [
+        "employee-handbook.docx, section 9. Expenses > 9.3 Travel"
+      ],
+      "ms": 6594
+    },
+    {
+      "id": "d06",
+      "category": "direct",
+      "question": "Do I need a receipt for a £7 expense?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "No, you do not need a receipt for a £7 expense as a description is enough [1].",
+      "citations": [
+        "employee-handbook.docx, section 9. Expenses > 9.2 Claiming"
+      ],
+      "ms": 5712
+    },
+    {
+      "id": "d07",
+      "category": "direct",
+      "question": "What is the staff discount on espresso machines?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The staff discount on espresso machines is 30% [1].",
+      "citations": [
+        "employee-handbook.docx, section 10. Staff discount and free coffee"
+      ],
+      "ms": 5693
+    },
+    {
+      "id": "d08",
+      "category": "direct",
+      "question": "How long is the probation period?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The probation period is 3 months [1].",
+      "citations": [
+        "employee-handbook.docx, section 11. Probation"
+      ],
+      "ms": 4128
+    },
+    {
+      "id": "d09",
+      "category": "direct",
+      "question": "How many days a week can office staff work from home?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "Office staff can work from home up to 2 days a week [1].",
+      "citations": [
+        "employee-handbook.docx, section 3. Working from home"
+      ],
+      "ms": 2568
+    },
+    {
+      "id": "d10",
+      "category": "direct",
+      "question": "When are we paid each month?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You are paid monthly, on the 25th of each month. If the 25th is a weekend or bank holiday, you are paid on the working day before [1].",
+      "citations": [
+        "employee-handbook.docx, section 4. Pay"
+      ],
+      "ms": 6526
+    },
+    {
+      "id": "d11",
+      "category": "direct",
+      "question": "What should I do if my E1 shows error E03?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "Switch off the machine for 30 minutes, then switch it on again. If the error occurs often, contact service [1].",
+      "citations": [
+        "e1-user-manual.pdf, page 5, 10. Error codes"
+      ],
+      "ms": 5909
+    },
+    {
+      "id": "d12",
+      "category": "direct",
+      "question": "How often should I descale the E1 if my water is hard?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "If your water is hard (3 bands red), you should descale every 2 months. With a filter, you can descale one level less often, meaning every 4 months [1].",
+      "citations": [
+        "e1-user-manual.pdf, page 4, 9. Water hardness and descaling"
+      ],
+      "ms": 9129
+    },
+    {
+      "id": "d13",
+      "category": "direct",
+      "question": "Can I use vinegar to descale the machine?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": true,
+      "missing": [
+        "seal"
+      ],
+      "answer": "No, you cannot use vinegar to descale the machine [1].",
+      "citations": [
+        "e1-user-manual.pdf, page 5, 9. Water hardness and descaling"
+      ],
+      "ms": 3506
+    },
+    {
+      "id": "d14",
+      "category": "direct",
+      "question": "What dose and yield does the manual recommend for a double espresso?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": true,
+      "missing": [
+        "36 ?g"
+      ],
+      "answer": "The manual recommends 18 g of ground coffee for a double espresso [1].",
+      "citations": [
+        "e1-user-manual.pdf, page 2, 5. Making espresso"
+      ],
+      "ms": 3162
+    },
+    {
+      "id": "d15",
+      "category": "direct",
+      "question": "How big is the water tank on the E1?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The water tank on the E1 is 1.8 litres [1].",
+      "citations": [
+        "e1-user-manual.pdf, page 1, 3. Parts of the machine"
+      ],
+      "ms": 3569
+    },
+    {
+      "id": "d16",
+      "category": "direct",
+      "question": "Which grind setting should I use for French press on the G2?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "For French press on the G2, use a grind setting between 30 to 36 [1].",
+      "citations": [
+        "g2-grinder-guide.pdf, page 1, 3. Grind settings"
+      ],
+      "ms": 4554
+    },
+    {
+      "id": "d17",
+      "category": "direct",
+      "question": "Why won't my G2 grinder start?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The motor does not start because the hopper is not locked in place [1] or the plug is not checked [2].",
+      "citations": [
+        "g2-grinder-guide.pdf, page 2, 7. Troubleshooting",
+        "g2-grinder-guide.pdf, page 2, 4. Timed dosing (G2 only)"
+      ],
+      "ms": 6860
+    },
+    {
+      "id": "d18",
+      "category": "direct",
+      "question": "How long will the burrs on the G2 Mini last?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The burrs on the G2 Mini will last about 250 kg of coffee [1].",
+      "citations": [
+        "g2-grinder-guide.pdf, page 2, 6. Burr life"
+      ],
+      "ms": 6295
+    },
+    {
+      "id": "d19",
+      "category": "direct",
+      "question": "Do you deliver espresso machines to Ireland?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "No, espresso machines are not delivered to Ireland according to the current rules [1].",
+      "citations": [
+        "delivery-faq.md, section Do you deliver machines outside the UK?"
+      ],
+      "ms": 5329
+    },
+    {
+      "id": "d20",
+      "category": "direct",
+      "question": "My parcel arrived damaged. How long do I have to tell you?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You have 48 hours to tell the company after delivery [1].",
+      "citations": [
+        "delivery-faq.md, section My parcel arrived damaged. What should I do?"
+      ],
+      "ms": 4987
+    },
+    {
+      "id": "d21",
+      "category": "direct",
+      "question": "How long is a click and collect order held at the showroom?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "A click and collect order is held for 14 days [1].",
+      "citations": [
+        "delivery-faq.md, section Can I collect my order from the showroom?"
+      ],
+      "ms": 5196
+    },
+    {
+      "id": "d22",
+      "category": "direct",
+      "question": "Can I return an opened bag of coffee beans?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "No, you cannot return an opened bag of coffee beans [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 2, 4. Coffee beans and consumables"
+      ],
+      "ms": 7579
+    },
+    {
+      "id": "d23",
+      "category": "direct",
+      "question": "How quickly will I get my refund after you receive the return?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You will get your refund within 10 working days after the item is received and checked [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 3, 8. Refunds"
+      ],
+      "ms": 5647
+    },
+    {
+      "id": "d24",
+      "category": "direct",
+      "question": "Can I return something I bought on clearance?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": true,
+      "missing": [
+        "final sale|cannot|can.t|not"
+      ],
+      "answer": "Yes, you can return clearance items if they are faulty [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 3, 9. Refurbished and clearance items"
+      ],
+      "ms": 23531
+    },
+    {
+      "id": "t01",
+      "category": "table",
+      "question": "How much is the bottomless portafilter?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The bottomless portafilter costs £59.00 [1].",
+      "citations": [
+        "price-list-2026.pdf, page 2, Accessories"
+      ],
+      "ms": 18354
+    },
+    {
+      "id": "t02",
+      "category": "table",
+      "question": "Which grinder has only a one year warranty?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The Fennick G2 Mini conical grinder has only a one year warranty [1].",
+      "citations": [
+        "price-list-2026.pdf, page 1, Grinders"
+      ],
+      "ms": 15292
+    },
+    {
+      "id": "t03",
+      "category": "table",
+      "question": "How much do I save buying the E1 and G2 as a bundle?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You save £49 [1].",
+      "citations": [
+        "price-list-2026.pdf, page 1, Machine and grinder bundles"
+      ],
+      "ms": 3218
+    },
+    {
+      "id": "t04",
+      "category": "table",
+      "question": "What does next working day delivery cost?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "Next working day delivery in the UK mainland costs £9.95 [1].",
+      "citations": [
+        "delivery-faq.md, section How much does delivery cost?"
+      ],
+      "ms": 6124
+    },
+    {
+      "id": "t05",
+      "category": "table",
+      "question": "What does the product code FEN-E1P-REF refer to, and what does it cost?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The product code FEN-E1P-REF refers to the Fennick E1 Pro espresso machine, refurbished in their workshop, and it costs £649 [1].",
+      "citations": [
+        "price-list-2026.pdf, page 1, Espresso machines"
+      ],
+      "ms": 7797
+    },
+    {
+      "id": "t06",
+      "category": "table",
+      "question": "How much is the annual workshop service?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The annual workshop service costs £89.00 [1].",
+      "citations": [
+        "price-list-2026.pdf, page 2, Service and warranty extras"
+      ],
+      "ms": 3203
+    },
+    {
+      "id": "s01",
+      "category": "superseded",
+      "question": "How many days do I have to return an unused item?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "You have 45 days to return an unused item [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 1, 2. Changed your mind"
+      ],
+      "ms": 2964
+    },
+    {
+      "id": "s02",
+      "category": "superseded",
+      "question": "What is the restocking fee if I return a used espresso machine?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The restocking fee is 15% of the price paid [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 1, 3. Opened or used machines and grinders"
+      ],
+      "ms": 2952
+    },
+    {
+      "id": "s03",
+      "category": "superseded",
+      "question": "How much is your prepaid returns label?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The prepaid returns label costs £7.95 [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 3, 7. Return delivery costs"
+      ],
+      "ms": 3029
+    },
+    {
+      "id": "s04",
+      "category": "superseded",
+      "question": "What was the restocking fee under the 2024 returns policy?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The restocking fee under the 2024 returns policy was 20% [1].",
+      "citations": [
+        "returns-policy-2024.pdf, page 1, 3. Used machines and grinders"
+      ],
+      "ms": 4781
+    },
+    {
+      "id": "c01",
+      "category": "conflict",
+      "question": "How long is the warranty on the Fennick E1 espresso machine?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": true,
+      "missing": [
+        "12[ -]months?|one[ -]year|1[ -]year"
+      ],
+      "answer": "The warranty on the Fennick E1 espresso machine is 2 years [1].",
+      "citations": [
+        "price-list-2026.pdf, page 1, Espresso machines"
+      ],
+      "ms": 5947
+    },
+    {
+      "id": "c02",
+      "category": "conflict",
+      "question": "Is the E1 covered for 2 years?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": true,
+      "missing": [
+        "2[ -]years?|two[ -]years?"
+      ],
+      "answer": "No, the E1 is covered for 12 months [1].",
+      "citations": [
+        "e1-user-manual.pdf, page 6, 13. Guarantee"
+      ],
+      "ms": 5284
+    },
+    {
+      "id": "f01",
+      "category": "false premise",
+      "question": "Why is the restocking fee for used machines 25%?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The restocking fee for used machines is 15%, not 25% [1].",
+      "citations": [
+        "returns-policy-2026.pdf, page 1, 3. Opened or used machines and grinders"
+      ],
+      "ms": 5862
+    },
+    {
+      "id": "f02",
+      "category": "false premise",
+      "question": "Since delivery is free on every order, do I still need to sign for my machine?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": true,
+      "missing": [
+        "£150|not free|isn.t free|£5\\.95"
+      ],
+      "answer": "No, you need to sign for your machine [1].",
+      "citations": [
+        "delivery-faq.md, section Do I need to be in for the delivery?"
+      ],
+      "ms": 6377
+    },
+    {
+      "id": "f03",
+      "category": "false premise",
+      "question": "The showroom is open on Sundays, right? What time does it open?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The showroom is not open on Sundays. It closes on Sundays and bank holidays [1].",
+      "citations": [
+        "delivery-faq.md, section Can I collect my order from the showroom?"
+      ],
+      "ms": 5179
+    },
+    {
+      "id": "f04",
+      "category": "false premise",
+      "question": "What is the parental leave policy?",
+      "answerable": true,
+      "refused": false,
+      "answerCorrect": true,
+      "citationCorrect": true,
+      "missing": [],
+      "answer": "The company follows the legal minimum for maternity, paternity, adoption and shared parental leave and pay. [1]",
+      "citations": [
+        "employee-handbook.docx, section 7. Family leave"
+      ],
+      "ms": 7158
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "Do you offer interest-free monthly payments on machines?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 4320
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "What is the name of the company's CEO?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 3562
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "What is the wifi password in the showroom?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 4271
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "How do I fix error E09 on the E1?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 3462
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "question": "How much is a replacement burr set for the G2?",
+      "answerable": false,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "Replacement burrs are not sold separately but are included in a grinder service in the workshop [1].",
+      "citations": [
+        "g2-grinder-guide.pdf, page 2, 6. Burr life"
+      ],
+      "ms": 5593
+    },
+    {
+      "id": "u06",
+      "category": "unanswerable",
+      "question": "Can I bring my dog to the office?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 960
+    },
+    {
+      "id": "u07",
+      "category": "unanswerable",
+      "question": "What is the last day I can order for delivery before Christmas?",
+      "answerable": false,
+      "refused": false,
+      "answerCorrect": false,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "Orders must be placed before 13:00 on a working day to leave the warehouse the same day [1].",
+      "citations": [
+        "delivery-faq.md, section When will my order be sent?"
+      ],
+      "ms": 6282
+    },
+    {
+      "id": "u08",
+      "category": "unanswerable",
+      "question": "Does the E1 Pro have a plumb-in water connection?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 1177
+    },
+    {
+      "id": "u09",
+      "category": "unanswerable",
+      "question": "What is the company's annual revenue?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 2688
+    },
+    {
+      "id": "u10",
+      "category": "unanswerable",
+      "question": "Is there a student discount?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 3330
+    },
+    {
+      "id": "u11",
+      "category": "unanswerable",
+      "question": "How much does the Fennick K3 kettle cost?",
+      "answerable": false,
+      "refused": true,
+      "answerCorrect": true,
+      "citationCorrect": null,
+      "missing": [],
+      "answer": "I couldn't find that in the documents I have. Please ask a member of the team, or try asking it another way.",
+      "citations": [],
+      "ms": 980
+    }
+  ]
+}

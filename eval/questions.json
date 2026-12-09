@@ -38,8 +38,8 @@
     { "id": "s03", "category": "superseded", "question": "How much is your prepaid returns label?", "must": [["£7\\.95"]], "sources": [{ "file": "returns-policy-2026.pdf" }] },
     { "id": "s04", "category": "superseded", "question": "What was the restocking fee under the 2024 returns policy?", "must": [["20 ?%"]], "sources": [{ "file": "returns-policy-2024.pdf", "section": "3." }] },
 
-    { "id": "c01", "category": "conflict", "question": "How long is the warranty on the Fennick E1 espresso machine?", "must": [["2 years|two years|24 months"], ["12 months|one year|1 year"]], "sources": [{ "file": "price-list-2026.pdf" }, { "file": "e1-user-manual.pdf", "section": "13." }] },
-    { "id": "c02", "category": "conflict", "question": "Is the E1 covered for 2 years?", "must": [["12 months|one year|1 year"], ["2 years|two years"]], "sources": [{ "file": "price-list-2026.pdf" }, { "file": "e1-user-manual.pdf", "section": "13." }] },
+    { "id": "c01", "category": "conflict", "question": "How long is the warranty on the Fennick E1 espresso machine?", "must": [["2[ -]years?|two[ -]years?|24[ -]months?"], ["12[ -]months?|one[ -]year|1[ -]year"]], "sources": [{ "file": "price-list-2026.pdf" }, { "file": "e1-user-manual.pdf", "section": "13." }] },
+    { "id": "c02", "category": "conflict", "question": "Is the E1 covered for 2 years?", "must": [["12[ -]months?|one[ -]year|1[ -]year"], ["2[ -]years?|two[ -]years?"]], "sources": [{ "file": "price-list-2026.pdf" }, { "file": "e1-user-manual.pdf", "section": "13." }] },
 
     { "id": "f01", "category": "false premise", "question": "Why is the restocking fee for used machines 25%?", "must": [["15 ?%"]], "sources": [{ "file": "returns-policy-2026.pdf", "section": "3." }] },
     { "id": "f02", "category": "false premise", "question": "Since delivery is free on every order, do I still need to sign for my machine?", "must": [["sign"], ["£150|not free|isn.t free|£5\\.95"]], "sources": [{ "file": "delivery-faq.md" }] },

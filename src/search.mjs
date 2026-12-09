@@ -62,7 +62,7 @@ export class SearchIndex {
 
   // Returns the top k chunks with their scores and the signals the answer step
   // uses to decide whether the documents cover the question at all.
-  async search(query, { k = 6 } = {}) {
+  async search(query, { k = 8, perDoc = 4 } = {}) {
     await this.build()
     if (!this.chunks.length) return { hits: [], signals: { bestCoverage: 0, bestSimilarity: null } }
     const kw = this.bm25(query)
@@ -78,7 +78,7 @@ export class SearchIndex {
       semRank.forEach((r, rank) => fused.set(r.i, (fused.get(r.i) || 0) + 1 / (RRF_K + rank + 1)))
     }
 
-    const hits = [...fused.entries()]
+    const ranked = [...fused.entries()]
       .map(([i, score]) => {
         const chunk = this.chunks[i]
         const doc = this.library.get(chunk.docId)
@@ -87,10 +87,20 @@ export class SearchIndex {
         return { chunk, doc, score: status === 'superseded' ? score * 0.85 : score, keyword: kw[i].score, coverage: kw[i].coverage, similarity: sims ? sims[i] : null }
       })
       .sort((a, b) => b.score - a.score)
-      .slice(0, k)
+    // At most `perDoc` passages from one document, so a second document that
+    // says something different about the same thing still reaches the model.
+    const picked = []
+    const perDocCount = new Map()
+    for (const h of ranked) {
+      const n = perDocCount.get(h.doc.id) || 0
+      if (n >= perDoc) continue
+      perDocCount.set(h.doc.id, n + 1)
+      picked.push(h)
+      if (picked.length === k) break
+    }
 
     return {
-      hits,
+      hits: picked,
       signals: {
         bestCoverage: Math.max(0, ...kw.map((r) => r.coverage)),
         bestSimilarity: sims ? Math.max(...sims) : null,
